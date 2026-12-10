@@ -1,0 +1,6 @@
+// Média e pico de CPU por hora, por VM (coletado pelo Azure Monitor Agent)
+Perf
+| where TimeGenerated > ago(24h)
+| where CounterName == "% Processor Time" and InstanceName == "_Total"
+| summarize Media = round(avg(CounterValue), 1), Pico = round(max(CounterValue), 1) by Computer, bin(TimeGenerated, 1h)
+| order by TimeGenerated desc

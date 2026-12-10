@@ -1,0 +1,7 @@
+// Quem excluiu VMs, quando e em qual grupo de recursos (tabela AzureActivity)
+AzureActivity
+| where TimeGenerated > ago(30d)
+| where OperationNameValue =~ "Microsoft.Compute/virtualMachines/delete"
+| where ActivityStatusValue == "Success"
+| project TimeGenerated, Caller, CallerIpAddress, ResourceGroup, Recurso = _ResourceId
+| order by TimeGenerated desc

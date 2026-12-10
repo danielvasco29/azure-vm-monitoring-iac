@@ -1,0 +1,6 @@
+// VMs que pararam de enviar heartbeat há mais de 10 minutos (desligada, agente parado ou sem rede)
+Heartbeat
+| summarize UltimoHeartbeat = max(TimeGenerated) by Computer, _ResourceId
+| where UltimoHeartbeat < ago(10m)
+| extend MinutosSemSinal = datetime_diff("minute", now(), UltimoHeartbeat)
+| order by MinutosSemSinal desc
